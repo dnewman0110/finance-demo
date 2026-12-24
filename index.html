@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sector Picks Explorer</title>
+<meta name="description" content="Interactive demo: three US large-cap picks per sector, with diversification rules, sliders and scenarios. Illustrative data only.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23257de0' d='M1 9h3v6H1zM6 5h3v10H6zM11 1h3v14h-3z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<p class="notice"><strong>Demo with made-up data.</strong> Companies are real; all scores and returns are invented. Not investment advice or a recommendation.</p>
+<header>
+  <h1>Sector Picks Explorer</h1>
+  <p>Three US large-cap picks in each of the 11 sectors, without letting one industry crowd a sector. Choose a scenario, or move the sliders to set your own view.</p>
+</header>
+
+<section aria-labelledby="sc-h" class="scenarios">
+  <h2 id="sc-h">Scenario</h2>
+  <div id="scenario-buttons" role="group" aria-labelledby="sc-h"></div>
+  <p id="scenario-text"></p>
+</section>
+
+<div class="layout">
+  <aside>
+    <details id="controls" open>
+      <summary>Adjust the picks</summary>
+      <button id="reset" type="button">Reset to recommended</button>
+      <div id="overrides"></div>
+      <h3>Selection</h3>
+      <div id="s-select"></div>
+      <h3>Style tilt</h3>
+      <p class="hint">0 is no tilt; 10 is strongest.</p>
+      <div id="s-tilts"></div>
+      <h3>Sector weights</h3>
+      <p class="hint">Points above or below benchmark. Sectors you leave at 0 absorb the difference.</p>
+      <div id="s-sectors"></div>
+    </details>
+  </aside>
+  <main>
+    <section id="tiles" class="tiles" aria-live="polite"></section>
+    <section>
+      <h2>Picks by sector</h2>
+      <p id="changes" class="sub"></p>
+      <div id="sectors" class="cards"></div>
+    </section>
+    <section class="panel">
+      <h2>Sector weights</h2>
+      <p class="sub">Percent of portfolio, compared with an approximate US large-cap benchmark</p>
+      <div id="chart-weights"></div>
+    </section>
+    <section class="panel">
+      <h2>How this portfolio does in each scenario</h2>
+      <p class="sub">Illustrative 12-month return for the current picks and weights, using made-up assumptions</p>
+      <div id="chart-returns"></div>
+    </section>
+    <section class="method">
+      <h2>How it works</h2>
+      <ul>
+        <li><strong>Score.</strong> Each stock has a Broker Focus List score and a Valuation Model List score. They are blended with your slider, and a stock scoring 70 or more on both gets 5 extra points. Style tilts then add or subtract up to 20 points each.</li>
+        <li><strong>Diversification.</strong> The top three scores in each sector are picked, with at most one per industry group by default. For example, Technology can't be three chip companies. Industry groups are simplified for this demo.</li>
+        <li><strong>Weights.</strong> Sectors start at benchmark weight, so “equal weight” means in line with the benchmark. Picks split their sector's weight evenly.</li>
+        <li><strong>Returns.</strong> Each scenario assigns a return to each sector, some industries and each style. The reference portfolio holds every candidate at benchmark sector weights.</li>
+        <li><strong>Limits.</strong> The scenario positions and the return assumptions were written together, so a scenario's portfolio tends to beat the reference in that scenario by design. It is not evidence of skill. Benchmark weights are rounded approximations, and nothing is live.</li>
+      </ul>
+      <p class="sub">Independent demo. Not affiliated with or endorsed by any company, broker or research provider shown.</p>
+    </section>
+  </main>
+</div>
+<div id="tip" role="status" hidden></div>
+<script src="js/data.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
